@@ -1,1 +1,5 @@
-# cloud-roller
+# Cloud Roller
+
+Roll a wood, stone or paper ball along tracks in the sky. Works offline after the first visit.
+
+The game code is bundled in `index.html`. Third-party licences are in `LICENSES.txt`.
