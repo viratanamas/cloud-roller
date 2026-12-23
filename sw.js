@@ -1,5 +1,5 @@
 // Keeps Cloud Roller working without internet. build-web.mjs puts the version number in.
-const PRE = 'cloud-roller-', V = PRE + '1', FILES = ['./', 'index.html', 'manifest.json', 'icon-180.png', 'icon-192.png', 'icon-512.png'];
+const PRE = 'cloud-roller-', V = PRE + '2', FILES = ['./', 'index.html', 'manifest.json', 'icon-180.png', 'icon-192.png', 'icon-512.png'];
 self.addEventListener('install', (e) => e.waitUntil(caches.open(V).then((c) => c.addAll(FILES)).then(() => self.skipWaiting())));
 // other games live on the same web address, so only clear our own old copies
 self.addEventListener('activate', (e) => e.waitUntil(caches.keys().then((k) => Promise.all(k.filter((n) => n.startsWith(PRE) && n !== V).map((n) => caches.delete(n)))).then(() => self.clients.claim())));
